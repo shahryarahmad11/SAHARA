@@ -1,7 +1,25 @@
-﻿# SolidWorks temp/lock files
+# SolidWorks temp/lock files
 ~$*
 *.bak
 *.tmp
+
+# Media / large binaries
+*.mp4
+*.avi
+*.mov
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ROS 2 / colcon
+build/
+install/
+log/
+
 # OS files
 Thumbs.db
 .DS_Store

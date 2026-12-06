@@ -1,8 +1,8 @@
-﻿# SAHARA: Smart Autonomous Hybrid Assistive Robotic Architecture
+# SAHARA: Smart Autonomous Hybrid Assistive Robotic Architecture
 
-![Status](https://img.shields.io/badge/status-FYP--1%20Mid--1%20(Iteration%201)-blue)
+![Status](https://img.shields.io/badge/status-FYP--1%20Final--1%20(Iteration%202)-blue)
 ![CAD](https://img.shields.io/badge/CAD-SolidWorks-red)
-![Planned](https://img.shields.io/badge/planned-ROS%202%20Humble%20%7C%20Gazebo%20Classic-lightgrey)
+![Simulation](https://img.shields.io/badge/ROS%202-Humble%20%7C%20Gazebo%20Classic-green)
 
 **Final Year Project, FAST School of Computing, NUCES Islamabad**
 Supervisor: Dr. Suleman Khan | Co-Supervisor: Dr. Muhammad Rizwan
@@ -13,17 +13,17 @@ SAHARA is a vision-guided autonomous navigation and adaptive wheel-track mode-sw
 
 SAHARA's goal is a low-cost, open-architecture alternative: a high-fidelity **3D digital twin** of a dual-motion (wheel + tank-track) wheelchair, built around the Xsto X12 / CT250S mechanical base, with a simulated ROS 2 intelligence layer for autonomous navigation, terrain perception, and safe mode-switching.
 
-> This repository currently reflects the project up to the **FYP-1 Mid-1 Evaluation (Iteration 1: CAD / mechanical modeling)**.
+> This repository has progressed from **FYP-1 Mid-1 (Iteration 1: initial CAD)** to **FYP-1 Final-1 (Iteration 2: Final 54-part CAD, URDF/Gazebo digital twin, mode-switch FSM, depth-slope perception, and safety arbitration)**.
 
 ## Team
 
-| Member | Roll No. | Role in Iteration 1 |
-|---|---|---|
-| Shahryar Ahmad | 22i-0939 | Component modeling + **full model assembly** |
-| Muhammad Awais | 22i-0930 | Component modeling |
-| Abdurrehman Ahmed | 22i-0988 | Component modeling |
+| Member | Roll No. | Role in Iteration 1 | Role in Iteration 2 (Final-1) |
+|---|---|---|---|
+| Shahryar Ahmad | 22i-0939 | Component modeling + **full model assembly** | Group B CAD + Assemblies/BOM/PDF, `ros2_ws/` simulation, `perception/` baseline |
+| Muhammad Awais | 22i-0930 | Component modeling | Group A CAD (frame, suspension, wheels), `fsm/` mode-switch module |
+| Abdurrehman Ahmed | 22i-0988 | Component modeling | Repository structure, CI/BOM tests, Group C CAD (seating & controls), `arbitration/` safety multiplexer |
 
-## Iteration 1: Work Division
+## Iteration 1 (Mid-1): Work Division
 
 Each member independently designed their own set of components in SolidWorks and committed them to this repository. The final integrated assembly was built by Shahryar Ahmad from all contributed parts.
 
@@ -35,6 +35,16 @@ Each member independently designed their own set of components in SolidWorks and
 | **Muhammad Awais** (22i-0930) | Leg component, additional leg component, and P1 component | `lan g.SLDPRT`, `LEG 12.SLDPRT`, `P 1.SLDPRT` |
 
 Individual contributions can be verified in the [commit history](../../commits/cad_models), where every file was committed by the member who modeled it.
+
+## Iteration 2 (Final-1): CAD Work Division (54 Parts)
+
+The Final-1 SolidWorks model (`cad/final/`) comprises 54 `.SLDPRT` files divided evenly (18 parts each) across the team, plus the integrated assemblies, materials, BOM, and documentation:
+
+| Group | Contributor | Scope | Count |
+|---|---|---|---|
+| **Group A** | **Muhammad Awais** (22i-0930) | Chassis, track frame, front/rear swing arms, axles, shocks, mounting hardware, wheels | 18 `.SLDPRT` |
+| **Group B** | **Shahryar Ahmad** (22i-0939) | Track chain/drive/rollers/shell, battery drawer, seat lift, legrest, armrests, demo stairs + `Stair Climbing Wheelchair.SLDASM`, `URDF Stair Climbing Wheelchair.SLDASM`, `Materials/Wheelchair Materials.sldmat`, `SAHARA Wheelchair - BOM.xlsx`, `SAHARA Wheelchair - How It Works.pdf` | 18 `.SLDPRT` + 5 root/material files |
+| **Group C** | **Abdurrehman Ahmed** (22i-0988) | Seat, backrest, recline mechanism, headrest assembly & knobs, joystick controls, adjustment keys | 18 `.SLDPRT` |
 
 ## Iteration 1 Highlights
 
@@ -64,20 +74,48 @@ Individual contributions can be verified in the [commit history](../../commits/c
 | Isometric view (uncolored) |
 |---|
 | ![Wheel mode iso uncolored](docs/images/assembly-wheel-mode-iso-view-uncolored.jpeg) |
+
 ## Repository Structure
 
-```
+```text
 SAHARA/
-├── cad_models/        # SolidWorks parts (.SLDPRT) and assembly (.SLDASM)
-├── docs/images/       # Renders and screenshots
+├── .github/workflows/ci.yml   # GitHub Actions pytest CI
+├── cad_models/                # Mid-1 (Iteration 1) SolidWorks files (preserved)
+├── cad/final/                 # Final-1 (Iteration 2) 54-part CAD, assemblies, materials, BOM
+│   ├── Materials/
+│   └── Parts/
+├── ros2_ws/src/               # ROS 2 Humble URDF/Xacro & Gazebo Classic simulation
+├── arbitration/               # Priority command multiplexer & safety arbitration node
+├── fsm/                       # Three-state wheel/track mode-switch FSM
+├── perception/                # Depth-slope terrain perception baseline
+├── tests/                     # Automated pytest suite (BOM, arbitration, FSM)
+├── docs/
+│   ├── images/                # Renders and CI screenshots
+│   └── report/chapters/       # FYP-1 report chapters
+├── THIRD_PARTY.md
+├── requirements-test.txt
 ├── .gitignore
 └── README.md
 ```
 
-## Opening the CAD Model
+## Software & Simulation Architecture
 
-1. Clone the repo and switch to the `cad_models` branch.
-2. Keep **all files together in the same folder** (`cad_models/`). The assembly references the part files and will show missing-reference errors if they are moved apart.
+- **`arbitration/`**: Deterministic priority command multiplexer (`ESTOP > MANUAL_JOYSTICK > MODE_FSM > AUTONOMOUS_NAV`) with stale-command expiry, E-stop latching/reset, and timestamped audit logging, wrapped in a ROS 2 `rclpy` node publishing to `/cmd_vel`.
+- **`fsm/`**: Three-state mode-switching finite state machine (`WHEEL_MODE`, `TRANSITIONING`, `TRACK_MODE`).
+- **`perception/`**: Depth-camera slope and step-detection baseline for triggering stair-climbing mode transitions.
+- **`ros2_ws/src/`**: URDF/Xacro digital twin exported from SolidWorks, Gazebo Classic world, and RViz configuration.
+
+## Running Tests Locally
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest -v
+```
+
+## Opening the Mid-1 CAD Model
+
+1. Switch to the `cad_models` branch (or inspect `cad_models/` on `main`).
+2. Keep **all files together in the same folder** (`cad_models/`).
 3. Open `Assem1 wheels cair.SLDASM` in SolidWorks.
 
 ## Roadmap
@@ -85,12 +123,12 @@ SAHARA/
 | Iteration | Focus | Status |
 |---|---|---|
 | 1 | SolidWorks geometric modeling and mechanical articulation | Done (Mid-1) |
-| 2 | URDF/Xacro export, Gazebo Classic world, inertia tensors | Upcoming (branch `ros2_ws`) |
-| 3-5 | Nav2, perception, mode-switch state machine, safety arbitration | FYP-2 |
+| 2 | Final-1 54-part CAD, URDF/Xacro digital twin, safety arbitration, FSM, perception baseline, CI | In Progress (Final-1) |
+| 3-5 | Nav2, perception integration, hardware-in-the-loop validation | FYP-2 |
 
 ## Tech Stack
 
-SolidWorks (current) · ROS 2 Humble · Gazebo Classic · Nav2 · Ubuntu 22.04 (planned)
+SolidWorks · Python 3.10 · pytest · ROS 2 Humble · Gazebo Classic · Nav2 · Ubuntu 22.04
 
 ## Acknowledgments
 
