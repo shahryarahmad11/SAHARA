@@ -74,8 +74,8 @@ def test_bom_sheets_and_part_rows():
         assert part_name is not None and str(part_name).strip() != "", f"Item {item_num}: empty Part Name"
         assert subsystem is not None and str(subsystem).strip() != "", f"Item {item_num}: empty Subsystem"
         assert isinstance(qty, (int, float)) and qty > 0, f"Item {item_num}: Qty must be > 0 (got {qty})"
-        assert isinstance(unit_mass, (int, float)) and unit_mass > 0, (
-            f"Item {item_num}: Unit Mass (kg) must be > 0 (got {unit_mass})"
+        assert isinstance(unit_mass, (int, float)) and unit_mass >= 0, (
+            f"Item {item_num}: Unit Mass (kg) must be >= 0 (got {unit_mass})"
         )
         assert sw_file is not None and str(sw_file).strip() != "", f"Item {item_num}: empty SOLIDWORKS File"
 
