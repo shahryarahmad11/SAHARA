@@ -56,24 +56,39 @@ The Final-1 SolidWorks model (`cad/final/`) comprises 54 `.SLDPRT` files divided
 
 ## Renders
 
-### Wheel-drive pose (flat-ground mode)
+### Iteration 2 (Final-1) — Complete 54-Part Assembly
 
-| Dimetric view | Right side view |
+#### Photorealistic Studio Renders
+
+| Studio Render (Light) | Studio Render (Dark 1) | Studio Render (Dark 2) |
+|---|---|---|
+| ![Studio render light](docs/images/final1-studio-render-light.jpg) | ![Studio render dark 1](docs/images/final1-studio-render-dark-1.png) | ![Studio render dark 2](docs/images/final1-studio-render-dark-2.png) |
+
+#### Isometric & Reclining Kinematics
+
+| Complete Wheelchair — Isometric View | Reclining Position 1 | Reclining Position 2 |
+|---|---|---|
+| ![Final-1 isometric view](docs/images/final1-isometric-view.png) | ![Final-1 reclining position 1](docs/images/final1-reclining-1.png) | ![Final-1 reclining position 2](docs/images/final1-reclining-2.png) |
+
+#### Orthographic Engineering Views
+
+| Front View | Rear View | Right-Side View |
+|---|---|---|
+| ![Final-1 front view](docs/images/final1-front-view.png) | ![Final-1 rear view](docs/images/final1-rear-view.png) | ![Final-1 right-side view](docs/images/final1-right-side-view.png) |
+
+| Top View | Bottom View |
 |---|---|
-| ![Wheel mode dimetric](docs/images/assembly-wheel-mode-dimetric-view.jpeg) | ![Wheel mode right](docs/images/assembly-wheel-mode-right-view.jpeg) |
+| ![Final-1 top view](docs/images/final1-top-view.png) | ![Final-1 bottom view](docs/images/final1-bottom-view.png) |
 
-### Track-deployed pose (stair-climbing mode)
+### Iteration 1 (Mid-1) — Initial Articulated Model
 
-| Side view | Isometric view |
+| Wheel-drive (Dimetric) | Wheel-drive (Right) | Track-deployed (Side) |
+|---|---|---|
+| ![Wheel mode dimetric](docs/images/assembly-wheel-mode-dimetric-view.jpeg) | ![Wheel mode right](docs/images/assembly-wheel-mode-right-view.jpeg) | ![Track deployed side](docs/images/assembly-track-deployed-side-view.jpeg) |
+
+| Track-deployed (Isometric) | Wheel-drive (Uncolored Isometric) |
 |---|---|
-| ![Track deployed side](docs/images/assembly-track-deployed-side-view.jpeg) | ![Track deployed iso](docs/images/assembly-track-deployed-iso-view.jpeg) |
-
-
-### Uncolored view (wheel-drive pose)
-
-| Isometric view (uncolored) |
-|---|
-| ![Wheel mode iso uncolored](docs/images/assembly-wheel-mode-iso-view-uncolored.jpeg) |
+| ![Track deployed iso](docs/images/assembly-track-deployed-iso-view.jpeg) | ![Wheel mode iso uncolored](docs/images/assembly-wheel-mode-iso-view-uncolored.jpeg) |
 
 ## Repository Structure
 
@@ -123,7 +138,7 @@ pytest -v
 | Iteration | Focus | Status |
 |---|---|---|
 | 1 | SolidWorks geometric modeling and mechanical articulation | Done (Mid-1) |
-| 2 | Final-1 54-part CAD, URDF/Xacro digital twin, safety arbitration, FSM, perception baseline, CI | In Progress (Final-1) |
+| 2 | Final-1 54-part CAD, URDF/Xacro digital twin, safety arbitration, FSM, perception baseline, CI | Completed (Final-1) |
 | 3-5 | Nav2, perception integration, hardware-in-the-loop validation | FYP-2 |
 
 ## Tech Stack
